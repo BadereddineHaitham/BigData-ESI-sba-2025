@@ -6,9 +6,10 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
-ROOT_DIR = "/home/abdelnour/Documents/4eme_anne/S2/BDT/TP-2024/TP-8"
-LAUNCES_FOLDER = os.path.join(ROOT_DIR,'tmp','launches.json')
-IMAGES_FOLDER = os.path.join(ROOT_DIR,'tmp','images')
+ROOT_DIR = "C:\Users\Pc\Desktop\tp8"
+LAUNCES_FOLDER = "/tmp/tp8/launches.json"
+IMAGES_FOLDER = "/tmp/tp8/images"
+
 
 ### DAG Creation
 
@@ -29,10 +30,12 @@ dag = DAG(
 # 1- Download launches
 
 download_launches = BashOperator(
-    task_id="download_launches",
-    bash_command=f'curl -Lk "https://ll.thespacedevs.com/2.0.0/launch/upcoming" > {LAUNCES_FOLDER}',
-    dag=dag
+    task_id='download_launches',
+    bash_command='mkdir -p /tmp/tp8 && curl -Lk "https://ll.thespacedevs.com/2.0.0/launch/upcoming/" -o /tmp/tp8/launches.json',
+    dag=dag,
 )
+
+
 
 # 2- get pictures
 

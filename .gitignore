@@ -1,3 +1,42 @@
-target
-purchases.txt
-*/arbres.csv
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Big Data artifacts (logs, outputs, intermediate files)
+logs/
+outputs/
+tmp/
+*.log
+*.out
+*.err
+
+# Data files (exclude large datasets)
+data/
+datasets/
+*.csv
+*.tsv
+*.json
+*.parquet
+*.orc
+*.avro
+
+# Hadoop / Spark / JVM artifacts
+*.class
+*.jar
+*.war
+*.hprof
+
+# IDE / OS
+.vscode/
+.idea/
+*.code-workspace
+Thumbs.db
+desktop.ini
+.DS_Store
